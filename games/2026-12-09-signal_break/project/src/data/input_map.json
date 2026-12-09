@@ -1,0 +1,17 @@
+{
+  "doc": "action -> bindings. Keyboard: KeyboardEvent.code. mouse:<button>. pad:<button>. pad:axis<n>+ / pad:axis<n>- (stick past the deadzone).",
+  "actions": {
+    "move_forward": ["KeyW", "ArrowUp", "pad:axis1-"],
+    "move_back": ["KeyS", "ArrowDown", "pad:axis1+"],
+    "move_left": ["KeyA", "ArrowLeft", "pad:axis0-"],
+    "move_right": ["KeyD", "ArrowRight", "pad:axis0+"],
+    "pause": ["Escape", "pad:9"],
+    "light": ["mouse:0", "KeyJ", "pad:2"],
+    "heavy": ["mouse:2", "KeyK", "pad:3"],
+    "dash": ["ShiftLeft", "Space", "ShiftRight", "pad:0"],
+    "skill": ["KeyQ", "pad:4"],
+    "ult": ["KeyE", "pad:5"],
+    "jump": ["KeyF"],
+    "sprint": ["AltLeft"]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "signal_break",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node tools/licenses/third_party.mjs && vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit && biome check src tools",
+    "release": "node tools/release/build_release.mjs",
+    "dev:lan": "vite --host"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d": "^0.21.0",
+    "@tweakpane/plugin-essentials": "^0.2.1",
+    "@tweenjs/tween.js": "^25.0.0",
+    "camera-controls": "^3.1.2",
+    "fflate": "^0.8.4",
+    "mistreevous": "^4.3.1",
+    "navcat": "^0.4.1",
+    "postprocessing": "^6.39.6",
+    "stats-gl": "^4.2.3",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.0",
+    "three.quarks": "^0.18.0",
+    "troika-three-text": "^0.54.0",
+    "tweakpane": "^4.0.5",
+    "yuka": "^0.7.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@tweakpane/core": "^2.0.5",
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-wasm": "^3.6.0",
+    "vitest": "^5.1.2"
+  }
+}

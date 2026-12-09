@@ -1,0 +1,348 @@
+/* SIGNAL//BREAK UI theme: the element kit (source/ui/kit/kit.html → signal_break_ui.fig) as CSS
+   classes over the generated tokens. Shapes the kit draws as SVG polygons are clip-paths here. */
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Anton";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/ui/fonts/anton.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/ui/fonts/chakra_petch_500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Chakra Petch";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/ui/fonts/chakra_petch_700.woff2") format("woff2");
+}
+
+:root {
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-tech: "Chakra Petch", system-ui, sans-serif;
+  /* slanted shapes (kit: 16 px rake on a 60 px button = ~15°) */
+  --rake: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  --cut-corners: polygon(
+    calc(var(--cut) * 2) 0,
+    100% 0,
+    100% calc(100% - calc(var(--cut) * 2)),
+    calc(100% - calc(var(--cut) * 2)) 100%,
+    0 100%,
+    0 calc(var(--cut) * 2)
+  );
+  --halftone: radial-gradient(circle, rgb(255 255 255 / 0.14) 1.2px, transparent 1.6px) 0 0 / 7px 7px;
+  --scanlines: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px);
+}
+
+body {
+  font-family: var(--font-tech);
+  font-weight: 500;
+  background: var(--color-ink);
+}
+
+/* ---------- kit: Button (Normal / Hover / Pressed) ---------- */
+.sb-btn {
+  position: relative;
+  font: 400 var(--font-size-lg) / 1 var(--font-display);
+  letter-spacing: 2px;
+  color: var(--color-ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  min-width: 260px;
+  height: 60px;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 80ms;
+}
+.sb-btn::before,
+.sb-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--rake);
+  z-index: -1;
+}
+.sb-btn::before {
+  background: var(--color-ink);
+  transform: translate(0, 0);
+  transition: transform 80ms;
+}
+.sb-btn::after {
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 var(--outline) var(--color-ink);
+}
+.sb-btn:hover,
+.sb-btn:focus-visible {
+  outline: none;
+  background: none;
+  transform: translate(-3px, -3px);
+}
+.sb-btn:hover::before,
+.sb-btn:focus-visible::before {
+  transform: translate(6px, 6px);
+}
+.sb-btn:hover::after,
+.sb-btn:focus-visible::after {
+  background: var(--color-yellow);
+}
+.sb-btn:active {
+  transform: translate(0, 0);
+  color: var(--color-white);
+}
+.sb-btn:active::before {
+  transform: translate(0, 0);
+}
+.sb-btn:active::after {
+  background: var(--color-magenta);
+}
+.sb-btn.sb-btn-small {
+  min-width: 170px;
+  height: 54px;
+  font-size: var(--font-size-md);
+}
+.sb-btn small {
+  display: block;
+  font: 700 var(--font-size-xs) / 1 var(--font-tech);
+  letter-spacing: 2px;
+  margin-top: 3px;
+  opacity: 0.7;
+}
+
+/* ---------- kit: Panel (cut corners, yellow tab) ---------- */
+.sb-panel {
+  position: relative;
+  background: var(--color-panel);
+  clip-path: var(--cut-corners);
+  padding: var(--space-6) var(--space-8);
+}
+.sb-panel::before {
+  /* the kit's outline: clip-path removes borders, so it is an inset ring on a pseudo */
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut-corners);
+  box-shadow: inset 0 0 0 var(--outline) var(--color-white);
+  pointer-events: none;
+}
+.sb-panel::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--cut) * 2);
+  top: 0;
+  width: 96px;
+  height: 8px;
+  background: var(--color-yellow);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+/* ---------- kit: Tag / sticker ---------- */
+.sb-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 14px 0 12px;
+  font: 700 var(--font-size-sm) / 1 var(--font-tech);
+  letter-spacing: 2px;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+.sb-tag.on-air {
+  background: var(--color-bar-red);
+  color: var(--color-white);
+}
+.sb-tag.on-air::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-white);
+  animation: sb-blink 1s steps(2) infinite;
+}
+.sb-tag.lost {
+  background: var(--color-static);
+  color: var(--color-ink);
+}
+.sb-tag.cyan {
+  background: var(--color-cyan);
+  color: var(--color-ink);
+}
+.sb-tag.magenta {
+  background: var(--color-magenta);
+  color: var(--color-white);
+}
+@keyframes sb-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- kit: Test Card Bars ---------- */
+.sb-testbars {
+  display: flex;
+  height: 10px;
+}
+.sb-testbars > i {
+  flex: 1;
+}
+.sb-testbars > i:nth-child(1) {
+  background: var(--color-white);
+}
+.sb-testbars > i:nth-child(2) {
+  background: var(--color-yellow);
+}
+.sb-testbars > i:nth-child(3) {
+  background: var(--color-cyan);
+}
+.sb-testbars > i:nth-child(4) {
+  background: var(--color-bar-green);
+}
+.sb-testbars > i:nth-child(5) {
+  background: var(--color-magenta);
+}
+.sb-testbars > i:nth-child(6) {
+  background: var(--color-bar-red);
+}
+.sb-testbars > i:nth-child(7) {
+  background: var(--color-bar-blue);
+}
+
+.sb-label {
+  font: 700 var(--font-size-xs) / 1.2 var(--font-tech);
+  letter-spacing: 2px;
+  color: var(--color-static);
+  text-transform: uppercase;
+}
+.sb-scanlines {
+  position: absolute;
+  inset: 0;
+  background: var(--scanlines);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- shared screens / room restyle (ids and logic stay in room_screen.ts) ---------- */
+.screen {
+  background: rgb(7 6 13 / 0.72);
+  backdrop-filter: blur(2px);
+}
+.screen .panel {
+  position: relative;
+  background: var(--color-panel);
+  border-radius: 0;
+  clip-path: var(--cut-corners);
+  padding: var(--space-8) var(--space-8) var(--space-6);
+  min-width: 340px;
+  gap: var(--space-3);
+}
+.screen .panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: var(--cut-corners);
+  box-shadow: inset 0 0 0 var(--outline) var(--color-white);
+  pointer-events: none;
+}
+.screen .panel::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--cut) * 2);
+  top: 0;
+  width: 96px;
+  height: 8px;
+  background: var(--color-yellow);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.screen .panel h2 {
+  font: 400 var(--font-size-xl) / 1 var(--font-display);
+  letter-spacing: 1px;
+  color: var(--color-yellow);
+  margin: 0 0 var(--space-2);
+  text-transform: uppercase;
+}
+#coop h2::before {
+  content: "CH 03 · ";
+  color: var(--color-white);
+}
+#room h2 {
+  font-size: var(--font-size-xxl);
+  color: var(--color-white);
+  letter-spacing: 4px;
+}
+.screen .panel button {
+  position: relative;
+  font: 400 var(--font-size-md) / 1 var(--font-display);
+  letter-spacing: 2px;
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: 0;
+  border-radius: 0;
+  padding: 12px 22px;
+  clip-path: var(--rake);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.screen .panel button:hover {
+  background: var(--color-yellow);
+}
+.screen .panel button:active {
+  background: var(--color-magenta);
+  color: var(--color-white);
+}
+.screen .panel input {
+  font: 700 var(--font-size-md) / 1 var(--font-tech);
+  letter-spacing: 3px;
+  background: var(--color-ink);
+  color: var(--color-white);
+  border: 2px solid var(--color-static);
+  border-radius: 0;
+  padding: 10px 12px;
+  min-width: 0;
+  flex: 1;
+}
+.screen .panel input:focus {
+  outline: none;
+  border-color: var(--color-cyan);
+}
+.screen .hint {
+  font: 500 var(--font-size-sm) / 1.4 var(--font-tech);
+  color: var(--color-static);
+  opacity: 1;
+}
+.screen .error {
+  font: 700 var(--font-size-sm) / 1.4 var(--font-tech);
+  color: var(--color-bar-red);
+}
+#net-hud {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  padding: 6px 10px;
+  font: 700 var(--font-size-xs) / 1.5 var(--font-tech);
+  letter-spacing: 1px;
+  background: rgb(7 6 13 / 0.8);
+  border-left: 4px solid var(--color-cyan);
+  pointer-events: none;
+}
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.peer-chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 16px;
+  padding: 0 4px;
+  font: 700 var(--font-size-xs) / 1 var(--font-tech);
+  color: var(--color-ink);
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+}

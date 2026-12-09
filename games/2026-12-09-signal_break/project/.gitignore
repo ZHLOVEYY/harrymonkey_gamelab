@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-test/
+tools/release/.work/
+*.local
+.DS_Store
+# heavy binaries
+*.fbx
+*.blend
+*.blend1
+*.psd
+*.kra
+*.mp4
+*.mov
+*.ogv
+*.wav
+*.zip
+*.7z
+/release/

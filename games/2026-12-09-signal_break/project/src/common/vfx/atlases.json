@@ -1,0 +1,74 @@
+{
+  "boss_beam": {
+    "file": "boss_beam.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "boss_slam": {
+    "file": "boss_slam.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "dash_trail": {
+    "file": "dash_trail.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "dodge_glitch": {
+    "file": "dodge_glitch.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "enemy_death": {
+    "file": "enemy_death.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "enemy_spawn": {
+    "file": "enemy_spawn.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "hit_spark": {
+    "file": "hit_spark.webp",
+    "cols": 5,
+    "rows": 5,
+    "frames": 25
+  },
+  "player_hurt": {
+    "file": "player_hurt.webp",
+    "cols": 5,
+    "rows": 5,
+    "frames": 25
+  },
+  "shockwave": {
+    "file": "shockwave.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "slash_heavy": {
+    "file": "slash_heavy.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "slash_light": {
+    "file": "slash_light.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  },
+  "ult_burst": {
+    "file": "ult_burst.webp",
+    "cols": 6,
+    "rows": 6,
+    "frames": 36
+  }
+}

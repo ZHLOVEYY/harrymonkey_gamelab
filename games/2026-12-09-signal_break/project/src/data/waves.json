@@ -1,0 +1,32 @@
+{
+  "doc": "Run layout: waves of [kind, spawn marker] pairs, then the boss. Delays in seconds. bossHpPerExtraPlayer: hp multiplier added per co-op player beyond the first.",
+  "introDelay": 3.5,
+  "waveGap": 2.5,
+  "spawnStagger": 0.35,
+  "bossHpPerExtraPlayer": 0.6,
+  "waves": [
+    [["husk", "e1"], ["husk", "e2"], ["husk", "e5"], ["husk", "e6"], ["husk", "e3"]],
+    [
+      ["husk", "e3"],
+      ["husk", "e4"],
+      ["husk_dasher", "e7"],
+      ["husk", "e5"],
+      ["husk_dasher", "e8"],
+      ["husk", "e6"],
+      ["husk", "e1"],
+      ["husk", "e2"]
+    ],
+    [
+      ["husk_dasher", "e1"],
+      ["husk", "e2"],
+      ["husk", "e3"],
+      ["husk_dasher", "e4"],
+      ["husk", "e5"],
+      ["husk", "e6"],
+      ["husk", "e7"],
+      ["husk_dasher", "e8"]
+    ]
+  ],
+  "summon": [["husk", "e3"], ["husk_dasher", "e4"]],
+  "ranks": [["S", 9000], ["A", 6500], ["B", 4000], ["C", 0]]
+}

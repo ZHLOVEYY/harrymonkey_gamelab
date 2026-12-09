@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "name": "static_ward",
+  "background": "#0a0812",
+  "fog": ["#1b0f2a", 16, 78],
+  "physics": true,
+  "spawns": [
+    {
+      "name": "default",
+      "position": [0, 0, 10],
+      "yaw": 0
+    },
+    {
+      "name": "p1",
+      "position": [0, 0, 10],
+      "yaw": 0
+    },
+    {
+      "name": "p2",
+      "position": [-2, 0, 11],
+      "yaw": 0
+    },
+    {
+      "name": "p3",
+      "position": [2, 0, 11],
+      "yaw": 0
+    },
+    {
+      "name": "p4",
+      "position": [0, 0, 12.5],
+      "yaw": 0
+    },
+    {
+      "name": "e1",
+      "position": [-8, 0, -2]
+    },
+    {
+      "name": "e2",
+      "position": [8, 0, -2]
+    },
+    {
+      "name": "e3",
+      "position": [-11, 0, -9]
+    },
+    {
+      "name": "e4",
+      "position": [11, 0, -9]
+    },
+    {
+      "name": "e5",
+      "position": [-5, 0, -12]
+    },
+    {
+      "name": "e6",
+      "position": [5, 0, -12]
+    },
+    {
+      "name": "e7",
+      "position": [-12, 0, 4]
+    },
+    {
+      "name": "e8",
+      "position": [12, 0, 4]
+    },
+    {
+      "name": "boss",
+      "position": [0, 0, -12],
+      "yaw": 180
+    },
+    {
+      "name": "camera_intro",
+      "position": [0, 4, 16]
+    }
+  ],
+  "objects": [
+    {
+      "kind": "hemi",
+      "color": "#4a3a8a",
+      "props": {
+        "ground": "#0b0910",
+        "intensity": 0.42
+      }
+    },
+    {
+      "kind": "sun",
+      "name": "moon",
+      "position": [-10, 22, -6],
+      "color": "#8fa2ff",
+      "props": {
+        "intensity": 0.42,
+        "shadowSize": 24
+      }
+    },
+    {
+      "kind": "static_ward_set"
+    },
+    {
+      "kind": "hero",
+      "position": [0, 0, 10]
+    }
+  ]
+}

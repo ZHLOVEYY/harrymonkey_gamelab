@@ -1,0 +1,117 @@
+{
+  "doc": "JUNO's moves and energy. Times in seconds (hit = when the blow lands, window = when the next combo input is taken), distances in metres, arc in degrees.",
+  "hero": {
+    "hp": 150,
+    "energyMax": 100,
+    "ultMax": 100,
+    "energyPerHit": 4,
+    "ultPerHit": 2.5,
+    "perfectEnergy": 25,
+    "perfectUlt": 10,
+    "perfectWindow": 0.22,
+    "slowmo": 1.2,
+    "hurtTime": 0.35,
+    "invulnAfterHurt": 0.6,
+    "lockRange": 7
+  },
+  "moves": {
+    "light1": {
+      "dur": 0.36,
+      "hit": 0.12,
+      "window": 0.16,
+      "damage": 12,
+      "range": 2.5,
+      "arc": 130,
+      "lunge": 3.5,
+      "knock": 2,
+      "stagger": 4,
+      "hitstop": 0.04,
+      "shake": 0.08
+    },
+    "light2": {
+      "dur": 0.38,
+      "hit": 0.13,
+      "window": 0.17,
+      "damage": 14,
+      "range": 2.5,
+      "arc": 130,
+      "lunge": 3.5,
+      "knock": 2,
+      "stagger": 4,
+      "hitstop": 0.04,
+      "shake": 0.08
+    },
+    "light3": {
+      "dur": 0.44,
+      "hit": 0.15,
+      "window": 0.2,
+      "damage": 17,
+      "range": 2.7,
+      "arc": 150,
+      "lunge": 4,
+      "knock": 3,
+      "stagger": 6,
+      "hitstop": 0.05,
+      "shake": 0.12
+    },
+    "light4": {
+      "dur": 0.7,
+      "hit": 0.26,
+      "window": 0.5,
+      "damage": 32,
+      "range": 3.1,
+      "arc": 170,
+      "lunge": 6,
+      "knock": 7,
+      "stagger": 14,
+      "hitstop": 0.09,
+      "shake": 0.3
+    },
+    "heavy": {
+      "dur": 0.78,
+      "hit": 0.34,
+      "window": 0.6,
+      "damage": 40,
+      "range": 3.5,
+      "arc": 210,
+      "lunge": 2,
+      "knock": 8,
+      "stagger": 25,
+      "hitstop": 0.09,
+      "shake": 0.35
+    },
+    "skill": {
+      "dur": 0.62,
+      "hit": 0.24,
+      "window": 0.5,
+      "damage": 34,
+      "range": 4.4,
+      "arc": 360,
+      "lunge": 0,
+      "knock": 9,
+      "stagger": 20,
+      "hitstop": 0.07,
+      "shake": 0.45,
+      "cost": 50
+    },
+    "ult": {
+      "dur": 1.7,
+      "hit": 0.95,
+      "window": 1.5,
+      "damage": 170,
+      "range": 7.5,
+      "arc": 360,
+      "lunge": 0,
+      "knock": 14,
+      "stagger": 100,
+      "hitstop": 0.14,
+      "shake": 0.9
+    }
+  },
+  "dash": {
+    "dur": 0.3,
+    "speed": 15,
+    "iframes": 0.26,
+    "cooldown": 0.42
+  }
+}

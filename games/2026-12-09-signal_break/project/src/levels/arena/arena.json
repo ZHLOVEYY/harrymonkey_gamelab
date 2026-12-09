@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "name": "arena",
+  "background": "#9fc4e8",
+  "fog": ["#9fc4e8", 40, 120],
+  "spawns": [{ "name": "default", "position": [0, 0, 0] }],
+  "objects": [
+    { "kind": "hemi" },
+    { "kind": "sun", "position": [8, 15, 6] },
+    { "kind": "ground", "size": [40, 40], "props": { "grid": true } }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "player": { "speed": 5, "sprint": 1.6, "jump": 6, "gravity": 20 },
+  "camera": { "distance": 6, "height": 2, "fov": 60, "sensitivity": 0.003 }
+}
